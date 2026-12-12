@@ -853,6 +853,7 @@ main, section {
     color: var(--espresso);
     padding: 120px 0;
     position: relative;
+    overflow-x: clip;
 }
 
 .why-now-header {
@@ -876,32 +877,31 @@ main, section {
     color: var(--pink);
 }
 
-/* Blur-to-Focus Cards */
+/* Staggered Scroll-Interactive Cards (Right-to-Left & Left-to-Right + Scale) */
 .focus-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 56px;
-}
-
-@media (max-width: 900px) {
-    .focus-cards-grid {
-        grid-template-columns: 1fr;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 64px;
 }
 
 .focus-card {
     background: var(--espresso);
     color: var(--peach);
-    padding: 36px 28px;
+    padding: 36px 40px;
+    width: min(100%, 820px);
     position: relative;
     cursor: pointer;
-    --focus-blur: 4px;
-    --focus-opacity: 0.6;
-    --focus-y: 16px;
-    --corner-opacity: 0.2;
-    transform: translateY(var(--focus-y));
-    transition: transform 0.25s var(--ease-expo), box-shadow var(--t-med);
+    --slide-x: 0px;
+    --focus-y: 0px;
+    --focus-scale: 1;
+    --focus-blur: 0px;
+    --focus-opacity: 1;
+    --corner-opacity: 1;
+    transform: translate3d(var(--slide-x), var(--focus-y), 0) scale(var(--focus-scale));
+    transform-origin: center center;
+    will-change: transform;
+    transition: box-shadow 0.3s var(--ease-expo);
     clip-path: polygon(
         0 12px, 12px 12px, 12px 0,
         calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px,
@@ -910,20 +910,57 @@ main, section {
     );
 }
 
+.focus-card-rtl {
+    margin-right: auto;
+}
+
+.focus-card-ltr {
+    margin-left: auto;
+    background: #1C1717;
+    border: 1px solid rgba(255, 0, 180, 0.28);
+}
+
 .focus-card-blur-layer {
     filter: blur(var(--focus-blur));
     opacity: var(--focus-opacity);
-    transition: filter 0.18s linear, opacity 0.18s linear, transform 0.35s var(--ease-expo);
+    transition: filter 0.14s linear, opacity 0.14s linear;
+}
+
+.focus-card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--pink);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.focus-card-split {
+    display: grid;
+    grid-template-columns: 195px 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+@media (max-width: 720px) {
+    .focus-card {
+        padding: 28px 22px;
+        width: 100%;
+    }
+    .focus-card-split {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 }
 
 .focus-card:hover .focus-card-blur-layer {
     filter: blur(0px) !important;
     opacity: 1 !important;
-    transform: translateY(-2px);
 }
 
 .focus-card:hover {
-    transform: translateY(-6px) !important;
+    box-shadow: 10px 10px 0 var(--pink);
 }
 
 /* Pink Focus Corners (Reticles) */
@@ -953,22 +990,22 @@ main, section {
 
 .focus-stat-big {
     font-family: var(--font-display);
-    font-size: 3.4rem;
-    line-height: 0.95;
+    font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+    line-height: 0.92;
     color: var(--pink);
-    margin-bottom: 14px;
+    margin-bottom: 0;
 }
 
 .focus-card-title {
     font-family: var(--font-display);
-    font-size: 1.7rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     text-transform: uppercase;
-    line-height: 1.05;
-    margin-bottom: 12px;
+    line-height: 1.02;
+    margin-bottom: 10px;
 }
 
 .focus-card-copy {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     color: var(--peach-muted);
     line-height: 1.6;
 }
@@ -1360,103 +1397,7 @@ main, section {
 }
 
 /* ==========================================================================
-   06 // INTERACTIVE DESIGN & UI/UX LAB (MADE IN INDIA, BUILT FOR ALL)
-   ========================================================================== */
-
-.lab-section {
-    background: var(--white);
-    color: var(--espresso);
-    padding: 120px 0;
-    border-top: 2px solid var(--espresso);
-}
-
-.lab-workbench {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    border: 2px solid var(--espresso);
-    background: var(--peach-soft);
-    margin-top: 40px;
-}
-
-@media (max-width: 900px) {
-    .lab-workbench {
-        grid-template-columns: 1fr;
-    }
-}
-
-.lab-sidebar {
-    padding: 32px;
-    border-right: 2px solid var(--espresso);
-    background: var(--peach);
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-@media (max-width: 900px) {
-    .lab-sidebar {
-        border-right: none;
-        border-bottom: 2px solid var(--espresso);
-    }
-}
-
-.lab-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
-    color: var(--espresso);
-}
-
-.lab-btn-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.lab-toggle {
-    padding: 9px 12px;
-    background: var(--white);
-    border: 2px solid var(--espresso);
-    color: var(--espresso);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-transform: uppercase;
-    transition: var(--t-fast);
-}
-
-.lab-toggle.active {
-    background: var(--pink);
-    color: var(--white);
-}
-
-.lab-stage {
-    padding: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--espresso);
-    transition: background var(--t-med);
-}
-
-.lab-preview-card {
-    width: 100%;
-    max-width: 480px;
-    background: var(--peach);
-    color: var(--espresso);
-    padding: 32px;
-    border: 2px solid var(--pink);
-    border-radius: var(--demo-radius, 0px);
-    box-shadow: var(--demo-shadow, 8px 8px 0 #FF00B4);
-    transition: all var(--t-med);
-}
-
-/* ==========================================================================
-   07 // TAP ON ANY OBJECT (SIGNATURE OFFBEAT ARTIFACT DESK!)
+   06 // TAP ON ANY OBJECT (SIGNATURE OFFBEAT ARTIFACT DESK!)
    ========================================================================== */
 
 .objects-section {
@@ -1764,6 +1705,15 @@ main, section {
 .toast-bar.show {
     transform: translateY(0);
     opacity: 1;
+}
+
+/* Reusable Feature Flag Visibility for Hostel & Doorstep Venture */
+body.hide-hostel-venture [data-venture="hostel"] {
+    display: none !important;
+}
+
+body:not(.hide-hostel-venture) [data-venture="no-hostel"] {
+    display: none !important;
 }
 
 /* Reduced Motion */

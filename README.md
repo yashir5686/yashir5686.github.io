@@ -13,9 +13,8 @@ An interactive, typography-driven portfolio inspired by modern venture-studio ed
 - **Custom Stepped Cursor & Kinetic Slashed `Y` Emblem**: Contextual stepped cursor follower (`TAP`, `READ`, `COPY`, `OPEN`) and interactive hero emblem cycling through core milestones.
 - **Interactive Manifesto Stage**: Chapter switcher (`01 // 10 PM Hostel`, `02 // Scrape The Grid`, `03 // Scale To Millions`) driving concentric stepped radial rings.
 - **Blur-to-Focus Cards & Stat Controller**: Cards sharpen into focus framed by pink stepped corner reticles, paired with stepped previous/next stat controls.
-- **Filterable Builds & Case Study Modals**: Interactive filterable deck for **PrepSwipe**, **Ghori Fashion Designer**, **ISL Translator**, **FACECLUB**, and **The Inter-Hostel Shop & App**.
-- **Live UI/UX Token Playground**: Test corner geometry, elevation physics, and surface contrast in real time.
-- **Tap on Any Object (Artifact Desk)**: 7 interactive stepped cards revealing the true stories behind each milestone with a discovery tracker (`0 / 7` to `7 / 7`).
+- **Filterable Builds & Case Study Modals**: Interactive filterable deck for **PrepSwipe**, **Ghori Fashion Designer**, **ISL Translator**, and **FACECLUB**.
+- **Tap on Any Object (Artifact Desk)**: Interactive stepped cards revealing the true stories behind each milestone with a discovery tracker.
 
 ---
 

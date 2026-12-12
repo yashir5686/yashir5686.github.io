@@ -6,6 +6,11 @@
 (function () {
     'use strict';
 
+    // Reusable visibility toggle for Hostel & Doorstep Commerce venture/story
+    // Flip to `true` anytime to re-enable all hostel cards, stories, and artifacts
+    const SHOW_HOSTEL_VENTURE = false;
+    document.body.classList.toggle('hide-hostel-venture', !SHOW_HOSTEL_VENTURE);
+
     // ==========================================
     // 1. CUSTOM INVERTED PINK TAILLESS CURSOR
     // ==========================================
@@ -14,7 +19,7 @@
     if (cursor && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const updateCursorColor = (target) => {
             if (!target || !(target instanceof Element)) return;
-            const pinkTrigger = target.closest('.stepped-pill:not(.dark), .arrow-stepped-btn, .manifesto-tab-btn.active, .lab-toggle.active, .brand-pill-svg, .accent-word, .pink');
+            const pinkTrigger = target.closest('.stepped-pill:not(.dark), .arrow-stepped-btn, .manifesto-tab-btn.active, .brand-pill-svg, .accent-word, .pink');
             cursor.classList.toggle('on-pink', Boolean(pinkTrigger));
             const interactive = target.closest('a, button, [role="button"], input, textarea, [data-cursor]');
             cursor.classList.toggle('is-hover', Boolean(interactive));
@@ -50,7 +55,11 @@
 
     const manifestoSection = document.getElementById('manifesto');
     const manifestoProgressFill = document.getElementById('manifestoProgressFill');
-    const manifestoBtns = document.querySelectorAll('.manifesto-tab-btn');
+    const manifestoBtns = document.querySelectorAll(
+        SHOW_HOSTEL_VENTURE
+            ? '.manifesto-tab-btn[data-venture="hostel"]'
+            : '.manifesto-tab-btn[data-venture="no-hostel"]'
+    );
     const manifestoNum = document.getElementById('manifestoNum');
     const manifestoHeadline = document.getElementById('manifestoHeadline');
     const manifestoBody = document.getElementById('manifestoBody');
@@ -61,23 +70,43 @@
     const objectsSection = document.getElementById('objects');
     const artifactTiles = document.querySelectorAll('.artifact-tile');
 
-    const MANIFESTO_CHAPTERS = [
-        {
-            num: '01',
-            headline: 'MOST WAIT FOR PERMISSION. <span>I SHIP AT 10 PM.</span>',
-            body: 'When college hostel gates locked at 10 PM and nobody could buy snacks or drinks, I did not complain. I struck a zero-cost consignment deal with a local vendor, sold out my first room stock in 48 hours, paid my own hostel fees, and engineered an ordering and doorstep delivery app for the whole campus.'
-        },
-        {
-            num: '02',
-            headline: 'TOLL-FREE SAID 0%. <span>THE DATA SAID 10 MINS.</span>',
-            body: 'When neighborhood electricity went out and official helplines never answered, everyone gave up. I scraped buried government departmental PDFs, mapped the hierarchy from District Manager down to our area lineman, and got power restored in 10 minutes. Did the same for water supply too.'
-        },
-        {
-            num: '03',
-            headline: 'CODE MEETS CULTURE. <span>BUILT TO SCALE.</span>',
-            body: 'I co-founded Ghori Fashion Designer (1.6M+ YouTube, 800K+ Facebook, 200K+ Instagram) and built its Android app solo (5K+ downloads). From PrepSwipe AI UPSC prep on Play Store to real-time Indian Sign Language translation in Python, I build products people actually rely on.'
-        }
-    ];
+    const MANIFESTO_HOSTEL_CHAPTER = {
+        num: '01',
+        headline: 'MOST WAIT FOR PERMISSION. <span>I SHIP AT 10 PM.</span>',
+        body: 'When college hostel gates locked at 10 PM and nobody could buy snacks or drinks, I did not complain. I struck a zero-cost consignment deal with a local vendor, sold out my first room stock in 48 hours, paid my own hostel fees, and engineered an ordering and doorstep delivery app for the whole campus.'
+    };
+
+    const MANIFESTO_CHAPTERS = SHOW_HOSTEL_VENTURE
+        ? [
+            MANIFESTO_HOSTEL_CHAPTER,
+            {
+                num: '02',
+                headline: 'TOLL-FREE SAID 0%. <span>THE DATA SAID 10 MINS.</span>',
+                body: 'When neighborhood electricity went out and official helplines never answered, everyone gave up. I scraped buried government departmental PDFs, mapped the hierarchy from District Manager down to our area lineman, and got power restored in 10 minutes. Did the same for water supply too.'
+            },
+            {
+                num: '03',
+                headline: 'CODE MEETS CULTURE. <span>BUILT TO SCALE.</span>',
+                body: 'I co-founded Ghori Fashion Designer (1.6M+ YouTube, 800K+ Facebook, 200K+ Instagram) and built its Android app solo (5K+ downloads). From PrepSwipe AI UPSC prep on Play Store to real-time Indian Sign Language translation in Python, I build products people actually rely on.'
+            }
+        ]
+        : [
+            {
+                num: '01',
+                headline: 'TOLL-FREE SAID 0%. <span>THE DATA SAID 10 MINS.</span>',
+                body: 'When neighborhood electricity went out and official helplines never answered, everyone gave up. I scraped buried government departmental PDFs, mapped the hierarchy from District Manager down to our area lineman, and got power restored in 10 minutes. Did the same for water supply too.'
+            },
+            {
+                num: '02',
+                headline: 'CODE MEETS CULTURE. <span>BUILT TO SCALE.</span>',
+                body: 'I co-founded Ghori Fashion Designer (1.6M+ YouTube, 800K+ Facebook, 200K+ Instagram) and built its Android app solo (5K+ downloads). From PrepSwipe AI UPSC prep on Google Play to full-stack social apps in Flutter, I build products people actually rely on.'
+            },
+            {
+                num: '03',
+                headline: 'REAL-TIME AI &amp; <span>MATH-DRIVEN CRAFT.</span>',
+                body: 'From training real-time Indian Sign Language-to-speech vision models to qualifying for State Level in the SOF International Mathematics Olympiad, I combine mathematical rigor with clean, interactive UI/UX execution.'
+            }
+        ];
 
     let activeManifestoIdx = 0;
     let swapTimer = null;
@@ -135,7 +164,7 @@
     }
 
     // Scroll reveal observer for cards & blocks
-    const revealTargets = document.querySelectorAll('.brand-card, .lab-workbench, .story-chapter-card, .contact-panel-box');
+    const revealTargets = document.querySelectorAll('.brand-card, .story-chapter-card, .contact-panel-box');
     revealTargets.forEach(el => el.classList.add('scroll-reveal'));
     if ('IntersectionObserver' in window && revealTargets.length) {
         const revObs = new IntersectionObserver((entries) => {
@@ -200,21 +229,30 @@
             setManifestoChapter(chIdx);
         }
 
-        // C. Continuous Blur-to-Focus Cards (#why-now)
+        // C. Bidirectional Horizontal Scroll Slide + Scaling + Blur-to-Focus (#why-now)
         focusCards.forEach(card => {
+            if (getComputedStyle(card).display === 'none') return;
             const r = card.getBoundingClientRect();
-            const cardCenter = r.top + r.height / 2;
-            const idealCenter = vh * 0.56;
-            const dist = Math.abs(cardCenter - idealCenter);
-            const norm = Math.min(1, dist / (vh * 0.52)); // 0 = dead center, 1 = far offscreen
-            const blurVal = (norm * 5).toFixed(2);
-            const opVal = (1 - norm * 0.45).toFixed(2);
-            const yVal = (norm * 20).toFixed(1);
-            const cornerOp = (1 - norm * 0.78).toFixed(2);
+            const dir = card.getAttribute('data-slide') === 'ltr' ? -1 : 1; // +1 enters from right->left, -1 enters from left->right
+            const maxSlide = window.innerWidth <= 720 ? 52 : 120;
 
+            // Progress 0 (entering bottom of viewport) -> 1 (comfortably in reading focus)
+            const rawEnter = (vh * 0.96 - r.top) / (vh * 0.44);
+            const clamped = Math.min(1, Math.max(0, rawEnter));
+            const eased = 1 - Math.pow(1 - clamped, 3);
+
+            const slideX = ((1 - eased) * dir * maxSlide).toFixed(1);
+            const scaleVal = (0.86 + eased * 0.14).toFixed(3);
+            const yVal = ((1 - eased) * 18).toFixed(1);
+            const blurVal = ((1 - eased) * 4.5).toFixed(2);
+            const opVal = (0.35 + eased * 0.65).toFixed(2);
+            const cornerOp = (0.15 + eased * 0.85).toFixed(2);
+
+            card.style.setProperty('--slide-x', `${slideX}px`);
+            card.style.setProperty('--focus-scale', scaleVal);
+            card.style.setProperty('--focus-y', `${yVal}px`);
             card.style.setProperty('--focus-blur', `${blurVal}px`);
             card.style.setProperty('--focus-opacity', opVal);
-            card.style.setProperty('--focus-y', `${yVal}px`);
             card.style.setProperty('--corner-opacity', cornerOp);
         });
 
@@ -258,7 +296,7 @@
     const EMBLEM_LINES = [
         'TAP // BUILDER. FOUNDER. ENGINEER.',
         '2.6M+ AUDIENCE // 5K+ APP DOWNLOADS',
-        '10 PM HOSTEL SHOP -> DELIVERY APP',
+        ...(SHOW_HOSTEL_VENTURE ? ['10 PM HOSTEL SHOP -> DELIVERY APP'] : []),
         'SCRAPED GOVT PDFs -> 10-MIN GRID FIX',
         'IMO STATE QUALIFIER // GIT JAIPUR'
     ];
@@ -282,9 +320,11 @@
     const STAT_DECK = [
         { kicker: 'STAT 01 // CREATOR & PRODUCT SCALE', quote: '2.6 MILLION+ FOLLOWERS ACROSS YOUTUBE, FACEBOOK & INSTAGRAM FOR GHORI FASHION DESIGNER.' },
         { kicker: 'STAT 02 // MATHEMATICAL FOUNDATION', quote: 'PASSED SOF INTERNATIONAL MATHEMATICS OLYMPIAD (IMO) & SCORED HIGH AT STATE LEVEL.' },
-        { kicker: 'STAT 03 // ZERO-CAPITAL EXECUTION', quote: 'SOLD OUT ₹0-COST HOSTEL INVENTORY IN 48 HOURS & PAID FULL COLLEGE HOSTEL FEES.' },
-        { kicker: 'STAT 04 // CIVIC DATA ENGINEERING', quote: 'SCRAPED GOVT PDFs TO RESOLVE AREA POWER & WATER OUTAGES IN UNDER 30 MINUTES.' },
-        { kicker: 'STAT 05 // GOOGLE PLAY SHIPMENTS', quote: 'SOLE DEVELOPER OF GHORI FASHION DESIGNER APP (5K+ DLs) & CO-CREATOR OF PREPSWIPE AI.' }
+        ...(SHOW_HOSTEL_VENTURE
+            ? [{ kicker: 'STAT 03 // ZERO-CAPITAL EXECUTION', quote: 'SOLD OUT ₹0-COST HOSTEL INVENTORY IN 48 HOURS & PAID FULL COLLEGE HOSTEL FEES.' }]
+            : []),
+        { kicker: 'STAT 03 // CIVIC DATA ENGINEERING', quote: 'SCRAPED GOVT PDFs TO RESOLVE AREA POWER & WATER OUTAGES IN UNDER 30 MINUTES.' },
+        { kicker: 'STAT 04 // GOOGLE PLAY SHIPMENTS', quote: 'SOLE DEVELOPER OF GHORI FASHION DESIGNER APP (5K+ DLs) & CO-CREATOR OF PREPSWIPE AI.' }
     ];
     let statIdx = 0;
     const statKicker = document.getElementById('statDeckKicker');
@@ -413,40 +453,7 @@
     });
 
     // ==========================================
-    // 7. DESIGN & UI PLAYGROUND WORKBENCH
-    // ==========================================
-    const labStage = document.getElementById('labStage');
-    const labCard = document.getElementById('labPreviewCard');
-    const radiusBtns = document.querySelectorAll('[data-lab-radius]');
-    const shadowBtns = document.querySelectorAll('[data-lab-shadow]');
-    const surfaceBtns = document.querySelectorAll('[data-lab-surface]');
-
-    radiusBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            radiusBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (labCard) labCard.style.setProperty('--demo-radius', btn.getAttribute('data-lab-radius'));
-        });
-    });
-
-    shadowBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            shadowBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (labCard) labCard.style.setProperty('--demo-shadow', btn.getAttribute('data-lab-shadow'));
-        });
-    });
-
-    surfaceBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            surfaceBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (labStage) labStage.style.background = btn.getAttribute('data-lab-surface');
-        });
-    });
-
-    // ==========================================
-    // 8. TAP ON ANY OBJECT (ARTIFACT DESK)
+    // 7. TAP ON ANY OBJECT (ARTIFACT DESK)
     // ==========================================
     const ARTIFACTS = {
         maggi: {
@@ -470,8 +477,8 @@
             title: 'Math Olympiad Distinction',
             body: 'Passed the SOF International Mathematics Olympiad (IMO), qualified for the State Level, and scored high at the State Level too. Mathematical intuition is why I love clean algorithms, optimization, and AI models.',
             metrics: 'SOF IMO Qualifier • High State-Level Score',
-            linkText: 'View Capabilities',
-            linkUrl: '#lab'
+            linkText: 'See Track Record',
+            linkUrl: '#story'
         },
         creator: {
             kicker: 'ARTIFACT 04 // GHORI FASHION DESIGNER',
@@ -509,13 +516,17 @@
 
     const discovered = new Set();
     const discoveredCounter = document.getElementById('discoveredCount');
+    const totalArtifacts = SHOW_HOSTEL_VENTURE ? 7 : 6;
+    if (discoveredCounter) {
+        discoveredCounter.textContent = `0 / ${totalArtifacts} DISCOVERED`;
+    }
 
     document.querySelectorAll('[data-artifact]').forEach(tile => {
         tile.addEventListener('click', () => {
             const id = tile.getAttribute('data-artifact');
             discovered.add(id);
             if (discoveredCounter) {
-                discoveredCounter.textContent = `${discovered.size} / 7 DISCOVERED`;
+                discoveredCounter.textContent = `${discovered.size} / ${totalArtifacts} DISCOVERED`;
             }
             tile.style.borderColor = '#FF00B4';
             openModal(ARTIFACTS[id]);

@@ -7,7 +7,8 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>YASHIR KHAN // Code-First Builder, Designer &amp; Founder</title>
     <meta name="description"
-        content="Yashir Khan — Full-Stack Software Engineer, Product Builder, and Co-Founder. Creator of PrepSwipe, Ghori Fashion Designer App (5K+ downloads, 2.6M+ community), ISL Translator, FACECLUB, and Inter-Hostel Commerce.">
+        content="Yashir Khan — Full-Stack Software Engineer, Product Builder, and Co-Founder. Creator of PrepSwipe, Ghori Fashion Designer App (5K+ downloads, 2.6M+ community), ISL Translator, and FACECLUB.">
+    <!-- Hidden for reuse: Inter-Hostel Commerce -->
     <meta name="keywords"
         content="Yashir Khan, Full-Stack Developer, UI/UX Designer, PrepSwipe, Ghori Fashion Designer, ISL Translator, FACECLUB, Flutter, Android, Python, Jaipur">
     <meta name="author" content="Yashir Khan">
@@ -15,7 +16,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="YASHIR KHAN // Code-First Builder & Founder">
     <meta property="og:description"
-        content="An interactive portfolio built from zero to one. Explore real-world ventures, Google Play apps, AI systems, and UI craft.">
+        content="An interactive portfolio built from zero to one. Build by Me, for the world. I ship things people actually use.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://yashir5686.github.io/">
 
@@ -26,14 +27,16 @@
         href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20261215">
+    <link rel="stylesheet" href="style.css?v=20261218">
 </head>
 
-<body>
+<body class="hide-hostel-venture">
     <!-- Custom Inverted Pink Tailless Cursor -->
     <div class="custom-cursor" id="customCursor" aria-hidden="true">
-        <svg class="cursor-svg" width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="cursor-arrow-path" d="M2 2L9.5 22L13 13L22 9.5L2 2Z" fill="#FF00B4" stroke="#251F1F" stroke-width="1.6" stroke-linejoin="round"/>
+        <svg class="cursor-svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path class="cursor-arrow-path" d="M2 2L9.5 22L13 13L22 9.5L2 2Z" fill="#FF00B4" stroke="#251F1F"
+                stroke-width="1.6" stroke-linejoin="round" />
         </svg>
     </div>
 
@@ -47,9 +50,8 @@
         <a href="#why-now" class="wayfinder-dot" data-target="why-now" title="03 // Why Build"><span>03</span></a>
         <a href="#work" class="wayfinder-dot" data-target="work" title="04 // Builds"><span>04</span></a>
         <a href="#story" class="wayfinder-dot" data-target="story" title="05 // Track Record"><span>05</span></a>
-        <a href="#lab" class="wayfinder-dot" data-target="lab" title="06 // UI Lab"><span>06</span></a>
-        <a href="#objects" class="wayfinder-dot" data-target="objects" title="07 // Artifacts"><span>07</span></a>
-        <a href="#connect" class="wayfinder-dot" data-target="connect" title="08 // Connect"><span>08</span></a>
+        <a href="#objects" class="wayfinder-dot" data-target="objects" title="06 // Artifacts"><span>06</span></a>
+        <a href="#connect" class="wayfinder-dot" data-target="connect" title="07 // Connect"><span>07</span></a>
         <div class="wayfinder-pct" id="wayfinderPct">0%</div>
     </aside>
 
@@ -60,13 +62,14 @@
         <nav class="nav-bar" aria-label="Primary Navigation">
             <a href="#hero" class="logo-group" data-cursor="HOME" aria-label="Yashir Khan Home">
                 <!-- Custom Slashed Y Monogram (Inspired by Offbeat Slashed O) -->
-                <svg class="y-mark-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="y-mark-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
                     <!-- Stepped Square Backdrop -->
-                    <path d="M56 8H48V0H16V8H8V16H0V48H8V56H16V64H48V56H56V48H64V16H56V8Z" fill="#FF00B4"/>
+                    <path d="M56 8H48V0H16V8H8V16H0V48H8V56H16V64H48V56H56V48H64V16H56V8Z" fill="#FF00B4" />
                     <!-- Bold Geometric Y -->
-                    <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="#251F1F"/>
+                    <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="#251F1F" />
                     <!-- Signature Diagonal Slash Cutting Through Y -->
-                    <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6"/>
+                    <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6" />
                 </svg>
                 <span class="brand-pill-svg">YASHIR/K</span>
             </a>
@@ -76,14 +79,14 @@
                 <a href="#why-now" class="nav-item" data-cursor="PROOF">Why Build</a>
                 <a href="#work" class="nav-item" data-cursor="WORK">Work</a>
                 <a href="#story" class="nav-item" data-cursor="STORY">Track Record</a>
-                <a href="#lab" class="nav-item" data-cursor="PLAY">UI Lab</a>
                 <a href="#objects" class="nav-item" data-cursor="TAP">Objects</a>
             </div>
 
             <div class="nav-actions">
                 <a href="#connect" class="stepped-pill" data-cursor="HIRE">Let's Talk ↗</a>
                 <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Open menu">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -99,7 +102,6 @@
         <a href="#why-now" class="mobile-drawer-link">Why Build</a>
         <a href="#work" class="mobile-drawer-link">Our Builds</a>
         <a href="#story" class="mobile-drawer-link">Track Record</a>
-        <a href="#lab" class="mobile-drawer-link">UI/UX Lab</a>
         <a href="#objects" class="mobile-drawer-link">Tap Objects</a>
         <a href="#connect" class="mobile-drawer-link" style="color: #FF00B4;">Connect ↗</a>
     </div>
@@ -115,7 +117,7 @@
                     <div>
                         <div class="section-slash-kicker">
                             <span class="slash">//</span>
-                            <span>BTECH CSE (3RD YEAR) • GLOBAL INSTITUTE OF TECH, JAIPUR</span>
+                            <span>BTECH CSE (4TH YEAR) • GLOBAL INSTITUTE OF TECHNOLOGY, JAIPUR</span>
                         </div>
 
                         <h1 class="hero-super-title">
@@ -124,16 +126,23 @@
                             <span class="accent-word">MODERN INDIA.</span>
                         </h1>
 
-                        <p class="hero-manifesto-copy">
+                        <p class="hero-manifesto-copy" data-venture="hostel">
                             I’m <strong>Yashir Khan</strong> — Full-Stack Engineer, UI/UX Architect, and Zero-to-One
                             Founder. From bootstrapping a 10 PM hostel commerce network with ₹0 upfront capital to
                             building Google Play apps, AI models, and a 2.6M+ digital brand, I ship things people
                             actually use.
                         </p>
+                        <p class="hero-manifesto-copy" data-venture="no-hostel">
+                            I’m <strong>Yashir Khan</strong> — Full-Stack Engineer, UI/UX Architect, and Co-Founder.
+                            From building production Google Play apps and real-time AI models to scaling a 2.6M+
+                            digital brand and solving real-world engineering bottlenecks, I ship things people
+                            actually use.
+                        </p>
 
                         <div class="hero-cta-row">
                             <a href="#work" class="stepped-pill dark" data-cursor="EXPLORE">Explore My Builds ↓</a>
-                            <button type="button" class="stepped-pill btn-copy-email" data-cursor="COPY">Copy Email</button>
+                            <button type="button" class="stepped-pill btn-copy-email" data-cursor="COPY">Copy
+                                Email</button>
                             <a href="https://github.com/yashir5686" target="_blank" rel="noopener"
                                 class="stepped-pill outline" data-cursor="CODE">GitHub ↗</a>
                             <a href="https://www.linkedin.com/in/yashirkhan/" target="_blank" rel="noopener"
@@ -149,19 +158,18 @@
                             <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"
                                 style="width: 100%; height: 100%; filter: drop-shadow(0 18px 36px rgba(37,31,31,0.3));">
                                 <!-- Outer Stepped Espresso Badge -->
-                                <path
-                                    d="M196 26H170V0H50V26H24V52H0V168H24V194H50V220H170V194H196V168H220V52H196V26Z"
+                                <path d="M196 26H170V0H50V26H24V52H0V168H24V194H50V220H170V194H196V168H220V52H196V26Z"
                                     fill="#251F1F" />
                                 <!-- Inner Pink Core -->
-                                <path
-                                    d="M180 42H160V22H60V42H40V62H22V158H40V178H60V198H160V178H180V158H198V62H180V42Z"
+                                <path d="M180 42H160V22H60V42H40V62H22V158H40V178H60V198H160V178H180V158H198V62H180V42Z"
                                     fill="#FF00B4" />
                                 <!-- Heavy Geometric Y -->
                                 <path d="M56 54H89L110 98L131 54H164L126 124V168H94V124L56 54Z" fill="#251F1F" />
                                 <!-- Iconic Diagonal Slash Across Y -->
                                 <path d="M40 162L162 40L180 58L58 180L40 162Z" fill="#FFDEC6" />
                             </svg>
-                            <span class="hero-emblem-caption" id="heroEmblemCaption">TAP // BUILDER. FOUNDER. ENGINEER.</span>
+                            <span class="hero-emblem-caption" id="heroEmblemCaption">TAP // BUILDER. FOUNDER.
+                                ENGINEER.</span>
                         </div>
                     </div>
                 </div>
@@ -174,13 +182,15 @@
                     <span class="marquee-item">GHORI FASHION DESIGNER (2.6M+ AUDIENCE) <span class="dot">✦</span></span>
                     <span class="marquee-item">ISL SIGN-TO-SPEECH AI <span class="dot">✦</span></span>
                     <span class="marquee-item">FACECLUB FLUTTER <span class="dot">✦</span></span>
-                    <span class="marquee-item">INTER-HOSTEL COMMERCE APP <span class="dot">✦</span></span>
+                    <span class="marquee-item" data-venture="hostel">INTER-HOSTEL COMMERCE APP <span
+                            class="dot">✦</span></span>
                     <span class="marquee-item">SOF IMO STATE QUALIFIER <span class="dot">✦</span></span>
                     <span class="marquee-item">PREPSWIPE AI <span class="dot">✦</span></span>
                     <span class="marquee-item">GHORI FASHION DESIGNER (2.6M+ AUDIENCE) <span class="dot">✦</span></span>
                     <span class="marquee-item">ISL SIGN-TO-SPEECH AI <span class="dot">✦</span></span>
                     <span class="marquee-item">FACECLUB FLUTTER <span class="dot">✦</span></span>
-                    <span class="marquee-item">INTER-HOSTEL COMMERCE APP <span class="dot">✦</span></span>
+                    <span class="marquee-item" data-venture="hostel">INTER-HOSTEL COMMERCE APP <span
+                            class="dot">✦</span></span>
                     <span class="marquee-item">SOF IMO STATE QUALIFIER <span class="dot">✦</span></span>
                 </div>
             </div>
@@ -192,14 +202,16 @@
         <section class="manifesto-section" id="manifesto">
             <div class="manifesto-sticky-pin">
                 <div class="container" style="width: 100%;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
                         <div class="section-slash-kicker" style="margin-bottom: 0;">
                             <span class="slash">//</span>
                             <span>TOH YASHIR KARTA KYA HAI?</span>
                         </div>
                         <div class="manifesto-scroll-hint">
                             <span>SCROLL TO ADVANCE CHAPTERS</span>
-                            <span class="manifesto-scroll-bar-track"><span class="manifesto-scroll-bar-fill" id="manifestoProgressFill"></span></span>
+                            <span class="manifesto-scroll-bar-track"><span class="manifesto-scroll-bar-fill"
+                                    id="manifestoProgressFill"></span></span>
                         </div>
                     </div>
 
@@ -212,7 +224,8 @@
                             <div class="concentric-ring ring-4"></div>
                             <div class="concentric-center-text">
                                 <div class="concentric-chapter-num" id="manifestoNum">01</div>
-                                <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--espresso); text-transform: uppercase;">
+                                <div
+                                    style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--espresso); text-transform: uppercase;">
                                     CHAPTER
                                 </div>
                             </div>
@@ -221,20 +234,30 @@
                         <!-- Interactive Chapter Content -->
                         <div>
                             <div class="manifesto-tabs">
-                                <button type="button" class="manifesto-tab-btn active" data-chapter="0">01 // 10 PM Hostel</button>
-                                <button type="button" class="manifesto-tab-btn" data-chapter="1">02 // Scrape The Grid</button>
-                                <button type="button" class="manifesto-tab-btn" data-chapter="2">03 // Scale To Millions</button>
+                                <button type="button" class="manifesto-tab-btn active" data-chapter="0"
+                                    data-venture="hostel">01 // 10 PM Hostel</button>
+                                <button type="button" class="manifesto-tab-btn" data-chapter="1"
+                                    data-venture="hostel">02 // Scrape The Grid</button>
+                                <button type="button" class="manifesto-tab-btn" data-chapter="2"
+                                    data-venture="hostel">03 // Scale To Millions</button>
+                                <button type="button" class="manifesto-tab-btn active" data-chapter="0"
+                                    data-venture="no-hostel">01 // Scrape The Grid</button>
+                                <button type="button" class="manifesto-tab-btn" data-chapter="1"
+                                    data-venture="no-hostel">02 // Scale To Millions</button>
+                                <button type="button" class="manifesto-tab-btn" data-chapter="2"
+                                    data-venture="no-hostel">03 // Real-Time AI &amp; Craft</button>
                             </div>
 
                             <h2 class="manifesto-headline" id="manifestoHeadline">
-                                MOST WAIT FOR PERMISSION. <span>I SHIP AT 10 PM.</span>
+                                TOLL-FREE SAID 0%. <span>THE DATA SAID 10 MINS.</span>
                             </h2>
 
                             <p class="manifesto-body" id="manifestoBody">
-                                When college hostel gates locked at 10 PM and nobody could buy snacks or drinks, I did not
-                                complain. I struck a zero-cost consignment deal with a local vendor, sold out my first room
-                                stock in 48 hours, paid my own hostel fees, and engineered an ordering and doorstep delivery
-                                app for the whole campus.
+                                When neighborhood electricity went out and official helplines never answered, everyone
+                                gave
+                                up. I scraped buried government departmental PDFs, mapped the hierarchy from District
+                                Manager down to our area lineman, and got power restored in 10 minutes. Did the same for
+                                water supply too.
                             </p>
                         </div>
                     </div>
@@ -264,50 +287,116 @@
                     </p>
                 </div>
 
-                <!-- Blur-to-Focus Cards with Stepped Pink Corner Reticles -->
+                <!-- Scroll-Interactive Alternating Cards (Right-to-Left & Left-to-Right + Scale) -->
                 <div class="focus-cards-grid">
-                    <article class="focus-card" data-cursor="FOCUS">
+                    <!-- 1. Ghori Fashion Designer (Brand & Institute) - Slides Right to Left -->
+                    <article class="focus-card focus-card-rtl" data-slide="rtl" data-cursor="FOCUS">
                         <span class="focus-corner fc-tl"></span>
                         <span class="focus-corner fc-tr"></span>
                         <span class="focus-corner fc-bl"></span>
                         <span class="focus-corner fc-br"></span>
                         <div class="focus-card-blur-layer">
-                            <div class="focus-stat-big">2.6M+</div>
-                            <h3 class="focus-card-title">Creator + App Scale</h3>
-                            <p class="focus-card-copy">
-                                Co-founded and managed Ghori Fashion Designer across YouTube (1.6M+ subs), Facebook
-                                (800K+), and Instagram (200K+), while solo-building its 5,000+ download Play Store app.
-                            </p>
+                            <div class="focus-card-meta">01 // CO-FOUNDER &amp; BRAND ECOSYSTEM</div>
+                            <div class="focus-card-split">
+                                <div class="focus-stat-big">2.6M+</div>
+                                <div>
+                                    <h3 class="focus-card-title">Ghori Fashion Designer</h3>
+                                    <p class="focus-card-copy">
+                                        Co-founded the offline Sewing &amp; Fashion Designing Institute and scaled
+                                        Ghori Fashion Designer across YouTube (1.6M+ subscribers), Facebook (800K+
+                                        followers), and Instagram (200K+ followers).
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="focus-card" data-cursor="FOCUS">
+                    <!-- 2. Ghori Fashion Designer App (Sole Developer) - Slides Left to Right -->
+                    <article class="focus-card focus-card-ltr" data-slide="ltr" data-cursor="FOCUS">
                         <span class="focus-corner fc-tl"></span>
                         <span class="focus-corner fc-tr"></span>
                         <span class="focus-corner fc-bl"></span>
                         <span class="focus-corner fc-br"></span>
                         <div class="focus-card-blur-layer">
-                            <div class="focus-stat-big">10 MIN</div>
-                            <h3 class="focus-card-title">Civic Grid Scraping</h3>
-                            <p class="focus-card-copy">
-                                Toll-free helplines had 0% pickup. Scraped government PDFs down to the local lineman's
-                                phone — fixed area electricity in 10 mins and repeated it for municipal water supply.
-                            </p>
+                            <div class="focus-card-meta">02 // SOLE ANDROID DEVELOPER</div>
+                            <div class="focus-card-split">
+                                <div class="focus-stat-big">5,000+</div>
+                                <div>
+                                    <h3 class="focus-card-title">Ghori Fashion Designer App</h3>
+                                    <p class="focus-card-copy">
+                                        Built the commercial Android app completely solo on Google Play — enabling
+                                        students to purchase and stream courses, complete with online payments and a
+                                        full admin panel for users, content, and payouts.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="focus-card" data-cursor="FOCUS">
+                    <!-- 3. Civic Grid Scraping - Slides Right to Left -->
+                    <article class="focus-card focus-card-rtl" data-slide="rtl" data-cursor="FOCUS">
                         <span class="focus-corner fc-tl"></span>
                         <span class="focus-corner fc-tr"></span>
                         <span class="focus-corner fc-bl"></span>
                         <span class="focus-corner fc-br"></span>
                         <div class="focus-card-blur-layer">
-                            <div class="focus-stat-big">₹0 -> FEES</div>
-                            <h3 class="focus-card-title">Hostel Night Network</h3>
-                            <p class="focus-card-copy">
-                                Sold out ₹0-upfront stock in 2 days, turned a dorm room into a high-margin store that
-                                paid my college hostel fees, and launched a peer-delivery mobile ordering app.
-                            </p>
+                            <div class="focus-card-meta">03 // CIVIC DATA SCRAPING</div>
+                            <div class="focus-card-split">
+                                <div class="focus-stat-big">10 MIN</div>
+                                <div>
+                                    <h3 class="focus-card-title">Civic Grid Scraping</h3>
+                                    <p class="focus-card-copy">
+                                        Toll-free helplines had 0% pickup. Scraped government PDFs down to the local
+                                        lineman's phone — fixed area electricity in 10 mins and repeated the same
+                                        method for municipal water supply.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. SOF International Math Olympiad (IMO) - Slides Left to Right -->
+                    <article class="focus-card focus-card-ltr" data-slide="ltr" data-cursor="FOCUS">
+                        <span class="focus-corner fc-tl"></span>
+                        <span class="focus-corner fc-tr"></span>
+                        <span class="focus-corner fc-bl"></span>
+                        <span class="focus-corner fc-br"></span>
+                        <div class="focus-card-blur-layer">
+                            <div class="focus-card-meta">04 // ACADEMIC &amp; ALGORITHMIC RIGOR</div>
+                            <div class="focus-card-split">
+                                <div class="focus-stat-big">IMO</div>
+                                <div>
+                                    <h3 class="focus-card-title">SOF Math Olympiad</h3>
+                                    <p class="focus-card-copy">
+                                        Passed the SOF International Mathematics Olympiad (IMO), qualified for the State
+                                        Level, and scored high at the State Level — building deep mathematical intuition
+                                        for software architecture and AI.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hidden Hostel Night Network Card (Preserved for reuse) -->
+                    <article class="focus-card focus-card-rtl" data-slide="rtl" data-cursor="FOCUS"
+                        data-venture="hostel">
+                        <span class="focus-corner fc-tl"></span>
+                        <span class="focus-corner fc-tr"></span>
+                        <span class="focus-corner fc-bl"></span>
+                        <span class="focus-corner fc-br"></span>
+                        <div class="focus-card-blur-layer">
+                            <div class="focus-card-meta">05 // ZERO-CAPITAL CAMPUS COMMERCE</div>
+                            <div class="focus-card-split">
+                                <div class="focus-stat-big">₹0 -> FEES</div>
+                                <div>
+                                    <h3 class="focus-card-title">Hostel Night Network</h3>
+                                    <p class="focus-card-copy">
+                                        Sold out ₹0-upfront stock in 2 days, turned a dorm room into a high-margin
+                                        store that paid my college hostel fees, and launched a peer-delivery mobile
+                                        ordering app.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -321,13 +410,17 @@
                         </div>
                     </div>
                     <div class="stat-controls-arrows">
-                        <button type="button" class="arrow-stepped-btn" id="prevStatBtn" aria-label="Previous stat" data-cursor="PREV">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <button type="button" class="arrow-stepped-btn" id="prevStatBtn" aria-label="Previous stat"
+                            data-cursor="PREV">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
                                 <polyline points="15 18 9 12 15 6"></polyline>
                             </svg>
                         </button>
-                        <button type="button" class="arrow-stepped-btn" id="nextStatBtn" aria-label="Next stat" data-cursor="NEXT">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <button type="button" class="arrow-stepped-btn" id="nextStatBtn" aria-label="Next stat"
+                            data-cursor="NEXT">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </button>
@@ -352,10 +445,16 @@
 
                 <!-- Category Filters -->
                 <div class="work-filter-row">
-                    <button type="button" class="work-filter-btn active" data-filter="all" data-cursor="ALL">All Builds (5)</button>
-                    <button type="button" class="work-filter-btn" data-filter="apps" data-cursor="APPS">Mobile &amp; Play Store</button>
-                    <button type="button" class="work-filter-btn" data-filter="ai" data-cursor="AI">AI &amp; Computer Vision</button>
-                    <button type="button" class="work-filter-btn" data-filter="venture" data-cursor="OPS">Zero-to-One Ventures</button>
+                    <button type="button" class="work-filter-btn active" data-filter="all" data-cursor="ALL"
+                        data-venture="hostel">All Builds (5)</button>
+                    <button type="button" class="work-filter-btn active" data-filter="all" data-cursor="ALL"
+                        data-venture="no-hostel">All Builds (4)</button>
+                    <button type="button" class="work-filter-btn" data-filter="apps" data-cursor="APPS">Mobile &amp;
+                        Play Store</button>
+                    <button type="button" class="work-filter-btn" data-filter="ai" data-cursor="AI">AI &amp; Computer
+                        Vision</button>
+                    <button type="button" class="work-filter-btn" data-filter="venture" data-cursor="OPS"
+                        data-venture="hostel">Zero-to-One Ventures</button>
                 </div>
 
                 <!-- Project / Brand Cards -->
@@ -406,8 +505,10 @@
                         </div>
                         <div class="brand-card-body">
                             <p class="brand-card-desc">
-                                Co-founded the online app and offline sewing &amp; fashion designing institute, and built
-                                the commercial Android app completely solo — including course purchases, video streaming,
+                                Co-founded the online app and offline sewing &amp; fashion designing institute, and
+                                built
+                                the commercial Android app completely solo — including course purchases, video
+                                streaming,
                                 payments, and a full admin panel.
                             </p>
                             <div>
@@ -442,7 +543,8 @@
                         <div class="brand-card-body">
                             <p class="brand-card-desc">
                                 Translates Indian Sign Language (ISL) gestures into text and spoken audio at real-time
-                                speed. Includes an interactive training pipeline allowing users to train custom signs into
+                                speed. Includes an interactive training pipeline allowing users to train custom signs
+                                into
                                 the model for immediate real-world accessibility.
                             </p>
                             <div>
@@ -453,8 +555,8 @@
                                     <span class="brand-tag">Live Model Training</span>
                                 </div>
                                 <div class="brand-card-actions">
-                                    <a href="https://github.com/yashir5686/sign-language-translator"
-                                        target="_blank" rel="noopener" class="brand-ext-link" data-cursor="CODE">
+                                    <a href="https://github.com/yashir5686/sign-language-translator" target="_blank"
+                                        rel="noopener" class="brand-ext-link" data-cursor="CODE">
                                         GitHub Repo ↗
                                     </a>
                                     <button type="button" class="stepped-pill" data-case="isl" data-cursor="READ">
@@ -488,8 +590,8 @@
                                     <span class="brand-tag">Cloud Storage</span>
                                 </div>
                                 <div class="brand-card-actions">
-                                    <a href="https://github.com/yashir5686/Faceclub"
-                                        target="_blank" rel="noopener" class="brand-ext-link" data-cursor="CODE">
+                                    <a href="https://github.com/yashir5686/Faceclub" target="_blank" rel="noopener"
+                                        class="brand-ext-link" data-cursor="CODE">
                                         GitHub Repo ↗
                                     </a>
                                     <button type="button" class="stepped-pill" data-case="faceclub" data-cursor="READ">
@@ -500,27 +602,33 @@
                         </div>
                     </article>
 
-                    <!-- 5. Inter-Hostel Night Commerce & App (Full Width Feature Card) -->
-                    <article class="brand-card" data-cat="apps venture" style="grid-column: 1 / -1;">
+                    <!-- 5. Inter-Hostel Night Commerce & App (Hidden for reuse) -->
+                    <article class="brand-card" data-cat="apps venture" data-venture="hostel"
+                        style="grid-column: 1 / -1;">
                         <div class="brand-card-top" style="min-height: 170px;">
-                            <div class="brand-card-num-badge">05 // ZERO-TO-ONE VENTURE &amp; ON-DEMAND DELIVERY APP</div>
+                            <div class="brand-card-num-badge">05 // ZERO-TO-ONE VENTURE &amp; ON-DEMAND DELIVERY APP
+                            </div>
                             <div>
                                 <div class="brand-card-visual-title">THE INTER-HOSTEL SHOP &amp; DOORSTEP APP</div>
-                                <div class="brand-card-visual-sub">₹0 UPFRONT CONSIGNMENT → THOUSANDS DAILY PROFIT → FULL STUDENT DELIVERY NETWORK</div>
+                                <div class="brand-card-visual-sub">₹0 UPFRONT CONSIGNMENT → THOUSANDS DAILY PROFIT →
+                                    FULL STUDENT DELIVERY NETWORK</div>
                             </div>
                         </div>
                         <div class="brand-card-body">
                             <p class="brand-card-desc">
                                 Built a profitable late-night snack &amp; beverage operation inside the college hostel
                                 after 10 PM curfews blocked outside delivery — then scaled it with a custom mobile app
-                                supporting room/hostel signup, online &amp; COD payments, and student delivery riders paid
+                                supporting room/hostel signup, online &amp; COD payments, and student delivery riders
+                                paid
                                 per order (or redeemable in products).
                             </p>
                             <div class="brand-card-actions">
-                                <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--pink);">
+                                <span
+                                    style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--pink);">
                                     OUTCOME: PAID MY COLLEGE HOSTEL FEES FROM SHOP EARNINGS
                                 </span>
-                                <button type="button" class="stepped-pill dark" data-case="hostelshop" data-cursor="READ">
+                                <button type="button" class="stepped-pill dark" data-case="hostelshop"
+                                    data-cursor="READ">
                                     Read Full Story →
                                 </button>
                             </div>
@@ -552,7 +660,8 @@
                             scraper, or a full-stack mobile app.
                         </p>
 
-                        <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--pink); font-weight: 700; text-transform: uppercase;">
+                        <div
+                            style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--pink); font-weight: 700; text-transform: uppercase;">
                             GHORI FASHION DESIGNER ECOSYSTEM
                         </div>
                         <div class="social-proof-chips">
@@ -565,20 +674,22 @@
 
                     <!-- Right Scroll Chapters -->
                     <div class="story-chapters-stack">
-                        <!-- Story 1: Inter Hostel -->
-                        <div class="story-chapter-card">
+                        <!-- Story 1: Inter Hostel (Hidden for reuse) -->
+                        <div class="story-chapter-card" data-venture="hostel">
                             <div class="chapter-eyebrow">ACCOMPLISHMENT 01 // ZERO-TO-ONE CAMPUS COMMERCE</div>
                             <h3 class="chapter-title">FIRST: THE 10 PM HOSTEL ECONOMY.</h3>
                             <p class="chapter-copy">
                                 Our college gates closed at 10 PM. After that, no food delivery or stepping out — yet
-                                hostellers are night owls. Lack of snacks and drinks at night was a universal pain point.
+                                hostellers are night owls. Lack of snacks and drinks at night was a universal pain
+                                point.
                             </p>
                             <div class="chapter-phases">
                                 <div class="phase-block">
                                     <h4>Phase 1 // ₹0 Inventory Deal</h4>
                                     <p>
                                         Closed a high-quantity, low-margin consignment deal with a nearby shopkeeper at
-                                        zero upfront cost (pay after sell). Sold out the first stock in 2 days, organized
+                                        zero upfront cost (pay after sell). Sold out the first stock in 2 days,
+                                        organized
                                         room storage, made thousands in daily profit, and paid my college hostel fees.
                                     </p>
                                 </div>
@@ -595,28 +706,68 @@
 
                         <!-- Story 2: Civic Grid -->
                         <div class="story-chapter-card">
-                            <div class="chapter-eyebrow">ACCOMPLISHMENT 02 // CIVIC DATA SCRAPING</div>
-                            <h3 class="chapter-title">THEN: SCRAPING THE POWER GRID.</h3>
+                            <div class="chapter-eyebrow" data-venture="hostel">ACCOMPLISHMENT 02 // CIVIC DATA SCRAPING
+                            </div>
+                            <div class="chapter-eyebrow" data-venture="no-hostel">ACCOMPLISHMENT 01 // CIVIC DATA
+                                SCRAPING</div>
+                            <h3 class="chapter-title" data-venture="hostel">THEN: SCRAPING THE POWER GRID.</h3>
+                            <h3 class="chapter-title" data-venture="no-hostel">SCRAPING THE POWER GRID.</h3>
                             <p class="chapter-copy">
                                 Our area suffered frequent electricity cuts while the department was far away and
                                 toll-free helplines had a 0% pickup rate. Neighbors gave up waiting. Instead, I scraped
-                                all PDFs across government websites, tracked down the District Manager’s number → Locality
-                                Officer → our local Area Agent, and got technicians at our house fixing the connection in
+                                all PDFs across government websites, tracked down the District Manager’s number →
+                                Locality
+                                Officer → our local Area Agent, and got technicians at our house fixing the connection
+                                in
                                 <strong>10 minutes</strong>. I applied the exact same method to fix municipal water
                                 supply — now every local outage gets resolved in under 30 minutes.
                             </p>
                         </div>
 
-                        <!-- Story 3: Ghori + Math Olympiad -->
+                        <!-- Story 3: Ghori Fashion Designer (Brand & Offline Institute) -->
                         <div class="story-chapter-card">
-                            <div class="chapter-eyebrow">ACCOMPLISHMENT 03 // CO-FOUNDER &amp; OLYMPIAD</div>
-                            <h3 class="chapter-title">2.6M+ AUDIENCE &amp; STATE-LEVEL IMO.</h3>
+                            <div class="chapter-eyebrow" data-venture="hostel">ACCOMPLISHMENT 03 // CO-FOUNDER &amp;
+                                DIGITAL SCALE</div>
+                            <div class="chapter-eyebrow" data-venture="no-hostel">ACCOMPLISHMENT 02 // CO-FOUNDER &amp;
+                                DIGITAL SCALE</div>
+                            <h3 class="chapter-title">GHORI FASHION DESIGNER (2.6M+ AUDIENCE).</h3>
                             <p class="chapter-copy">
-                                Co-founded and scaled <strong>Ghori Fashion Designer</strong> (Online App + Offline
-                                Sewing &amp; Fashion Designing Institute) across YouTube (1.6M+), Facebook (800K+), and
-                                Instagram (200K+) while solo-developing its Play Store app. Academically, passed the
-                                <strong>SOF International Mathematics Olympiad (IMO)</strong>, qualified for State
-                                Level, and scored high at State Level too.
+                                Co-founded and managed <strong>Ghori Fashion Designer</strong> — building both an
+                                offline Sewing &amp; Fashion Designing Institute and a massive creator media engine
+                                across
+                                <strong>YouTube (1.6M+ subscribers)</strong>, <strong>Facebook (800K+
+                                    followers)</strong>,
+                                and <strong>Instagram (200K+ followers)</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Story 4: Ghori Fashion Designer App (Sole Developer) -->
+                        <div class="story-chapter-card">
+                            <div class="chapter-eyebrow" data-venture="hostel">ACCOMPLISHMENT 04 // SOLE ANDROID
+                                DEVELOPER</div>
+                            <div class="chapter-eyebrow" data-venture="no-hostel">ACCOMPLISHMENT 03 // SOLE ANDROID
+                                DEVELOPER</div>
+                            <h3 class="chapter-title">GHORI FASHION DESIGNER APP.</h3>
+                            <p class="chapter-copy">
+                                Served as the <strong>sole developer</strong> of the commercial <strong>Ghori Fashion
+                                    Designer Android App</strong> on Google Play (5,000+ downloads). Engineered
+                                structured
+                                sewing &amp; fashion design course delivery, integrated online payments, and built a
+                                complete admin panel to manage users, curriculum content, and transactions.
+                            </p>
+                        </div>
+
+                        <!-- Story 5: SOF International Mathematics Olympiad (IMO) -->
+                        <div class="story-chapter-card">
+                            <div class="chapter-eyebrow" data-venture="hostel">ACCOMPLISHMENT 05 // MATHEMATICAL
+                                DISTINCTION</div>
+                            <div class="chapter-eyebrow" data-venture="no-hostel">ACCOMPLISHMENT 04 // MATHEMATICAL
+                                DISTINCTION</div>
+                            <h3 class="chapter-title">SOF INTERNATIONAL MATH OLYMPIAD (IMO).</h3>
+                            <p class="chapter-copy">
+                                Passed the <strong>SOF International Mathematics Olympiad (IMO)</strong>, qualified for
+                                the <strong>State Level</strong>, and scored high at the State Level as well — building
+                                the quantitative logic and problem-solving speed behind my engineering and AI work.
                             </p>
                         </div>
                     </div>
@@ -625,83 +776,14 @@
         </section>
 
         <!-- ==========================================================================
-           06 // INTERACTIVE UI/UX & DESIGN PLAYGROUND (FOR DESIGN / HR REVIEWERS)
-           ========================================================================== -->
-        <section class="lab-section" id="lab">
-            <div class="container">
-                <div class="section-slash-kicker">
-                    <span class="slash">//</span>
-                    <span>INTERACTIVE UI/UX ENGINEERING</span>
-                </div>
-                <h2 class="display-condensed-xl">
-                    DESIGN CRAFT.<br>
-                    <span class="pink">LIVE IN THE BROWSER.</span>
-                </h2>
-                <p style="max-width: 620px; font-size: 1.05rem; margin-top: 14px; color: var(--espresso-light);">
-                    Applying for product, frontend, or UI/UX roles? Toggle tokens below to see how geometry, elevation,
-                    and high-contrast surfaces adapt instantaneously.
-                </p>
-
-                <div class="lab-workbench">
-                    <div class="lab-sidebar">
-                        <div>
-                            <div class="lab-label">Corner Geometry</div>
-                            <div class="lab-btn-grid">
-                                <button type="button" class="lab-toggle active" data-lab-radius="0px" data-cursor="SET">Brutal 0px</button>
-                                <button type="button" class="lab-toggle" data-lab-radius="14px" data-cursor="SET">Smooth 14px</button>
-                                <button type="button" class="lab-toggle" data-lab-radius="26px" data-cursor="SET">Squircle</button>
-                                <button type="button" class="lab-toggle" data-lab-radius="40px" data-cursor="SET">Soft Pill</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="lab-label">Elevation Physics</div>
-                            <div class="lab-btn-grid">
-                                <button type="button" class="lab-toggle active" data-lab-shadow="8px 8px 0 #FF00B4" data-cursor="SET">Hard Offset</button>
-                                <button type="button" class="lab-toggle" data-lab-shadow="0 24px 48px rgba(0,0,0,0.45)" data-cursor="SET">Soft Blur</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="lab-label">Stage Contrast</div>
-                            <div class="lab-btn-grid">
-                                <button type="button" class="lab-toggle active" data-lab-surface="#251F1F" data-cursor="SET">Espresso</button>
-                                <button type="button" class="lab-toggle" data-lab-surface="#FF00B4" data-cursor="SET">Electric Pink</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lab-stage" id="labStage">
-                        <div class="lab-preview-card" id="labPreviewCard">
-                            <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--pink); margin-bottom: 10px;">
-                                LIVE COMPONENT TOKEN PREVIEW
-                            </div>
-                            <h3 style="font-family: var(--font-display); font-size: 2.1rem; line-height: 0.96; text-transform: uppercase; margin-bottom: 12px;">
-                                DESIGN SYSTEMS THAT ACTUALLY SHIP.
-                            </h3>
-                            <p style="font-size: 0.92rem; line-height: 1.55; margin-bottom: 20px; color: var(--espresso-light);">
-                                Clean CSS custom property architecture, accessible contrast ratios, and 60fps GPU-safe
-                                interactions across React, Next.js, Flutter, and native Android.
-                            </p>
-                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <a href="#connect" class="stepped-pill" data-cursor="HIRE">Hire Yashir ↗</a>
-                                <button type="button" class="stepped-pill dark btn-copy-email" data-cursor="COPY">Copy Email</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================================================
-           07 // TAP ON ANY OBJECT (EXACT OFFBEAT INTERACTIVE ARTIFACT DESK!)
+           06 // TAP ON ANY OBJECT (EXACT OFFBEAT INTERACTIVE ARTIFACT DESK!)
            ========================================================================== -->
         <section class="objects-section" id="objects">
             <div class="container">
                 <div class="objects-header-center">
                     <div class="section-slash-kicker">
                         <span class="slash">//</span>
-                        <span>INTERACTIVE ARTIFACT DESK • <span id="discoveredCount">0 / 7 DISCOVERED</span></span>
+                        <span>INTERACTIVE ARTIFACT DESK • <span id="discoveredCount">0 / 6 DISCOVERED</span></span>
                     </div>
                     <h2 class="display-condensed-xl">
                         TAP ON ANY OBJECT.<br>
@@ -713,9 +795,11 @@
                 </div>
 
                 <div class="objects-desk-grid">
-                    <div class="artifact-tile" style="--tilt: -2deg;" data-artifact="maggi" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: -2deg;" data-artifact="maggi" data-venture="hostel"
+                        data-cursor="TAP" role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                                 <line x1="3" y1="6" x2="21" y2="6"></line>
                                 <path d="M16 10a4 4 0 0 1-8 0"></path>
@@ -725,9 +809,11 @@
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: 2.5deg;" data-artifact="pdf" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: 2.5deg;" data-artifact="pdf" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                             </svg>
                         </div>
@@ -735,9 +821,11 @@
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: -1.5deg;" data-artifact="olympiad" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: -1.5deg;" data-artifact="olympiad" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <circle cx="12" cy="8" r="6"></circle>
                                 <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
                             </svg>
@@ -746,9 +834,11 @@
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: 3deg;" data-artifact="creator" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: 3deg;" data-artifact="creator" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
                             </svg>
                         </div>
@@ -756,9 +846,11 @@
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: -2.5deg;" data-artifact="swipe" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: -2.5deg;" data-artifact="swipe" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                                 <line x1="9" y1="9" x2="15" y2="9"></line>
                                 <line x1="9" y1="13" x2="15" y2="13"></line>
@@ -768,24 +860,29 @@
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: 1.8deg;" data-artifact="sign" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: 1.8deg;" data-artifact="sign" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
-                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
                                 <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
                                 <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
                                 <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
-                                <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                                <path
+                                    d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15">
+                                </path>
                             </svg>
                         </div>
                         <div class="artifact-title">ISL Hand</div>
                         <div class="artifact-hint">Tap to inspect</div>
                     </div>
 
-                    <div class="artifact-tile" style="--tilt: -1deg;" data-artifact="ylogo" data-cursor="TAP" role="button" tabindex="0">
+                    <div class="artifact-tile" style="--tilt: -1deg;" data-artifact="ylogo" data-cursor="TAP"
+                        role="button" tabindex="0">
                         <div class="artifact-svg-wrap">
                             <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
-                                <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="currentColor"/>
-                                <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6"/>
+                                <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="currentColor" />
+                                <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6" />
                             </svg>
                         </div>
                         <div class="artifact-title">Slashed Y</div>
@@ -810,7 +907,8 @@
                             YOU'VE REACHED THE END.<br>
                             <span class="pink">I'M JUST AT THE START.</span>
                         </h2>
-                        <p style="font-size: 1.1rem; color: var(--peach-muted); margin-top: 20px; max-width: 500px; line-height: 1.65;">
+                        <p
+                            style="font-size: 1.1rem; color: var(--peach-muted); margin-top: 20px; max-width: 500px; line-height: 1.65;">
                             Looking for an engineer, UI/UX designer, or builder who ships without waiting for
                             hand-me-down playbooks? Let's build something unforgettable.
                         </p>
@@ -830,14 +928,16 @@
                                 </div>
                                 <span>↗</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/yashirkhan/" target="_blank" rel="noopener" class="contact-row-btn" data-cursor="LINK">
+                            <a href="https://www.linkedin.com/in/yashirkhan/" target="_blank" rel="noopener"
+                                class="contact-row-btn" data-cursor="LINK">
                                 <div>
                                     <span class="contact-row-label">LinkedIn</span>
                                     <span class="contact-row-val">linkedin.com/in/yashirkhan</span>
                                 </div>
                                 <span>↗</span>
                             </a>
-                            <a href="https://github.com/yashir5686" target="_blank" rel="noopener" class="contact-row-btn" data-cursor="CODE">
+                            <a href="https://github.com/yashir5686" target="_blank" rel="noopener"
+                                class="contact-row-btn" data-cursor="CODE">
                                 <div>
                                     <span class="contact-row-label">GitHub</span>
                                     <span class="contact-row-val">github.com/yashir5686</span>
@@ -849,23 +949,28 @@
 
                     <!-- Quick Message Form -->
                     <div class="contact-panel-box">
-                        <div style="font-family: var(--font-display); font-size: 2.2rem; text-transform: uppercase; line-height: 0.95; margin-bottom: 18px;">
+                        <div
+                            style="font-family: var(--font-display); font-size: 2.2rem; text-transform: uppercase; line-height: 0.95; margin-bottom: 18px;">
                             SEND A DIRECT NOTE.
                         </div>
                         <form id="contactForm">
                             <div class="form-row">
                                 <label class="form-lbl" for="cfName">Your Name / Team</label>
-                                <input type="text" id="cfName" class="form-ctrl" placeholder="e.g. Hiring Lead @ Studio" required>
+                                <input type="text" id="cfName" class="form-ctrl" placeholder="e.g. Hiring Lead @ Studio"
+                                    required>
                             </div>
                             <div class="form-row">
                                 <label class="form-lbl" for="cfEmail">Email Address</label>
-                                <input type="email" id="cfEmail" class="form-ctrl" placeholder="you@company.com" required>
+                                <input type="email" id="cfEmail" class="form-ctrl" placeholder="you@company.com"
+                                    required>
                             </div>
                             <div class="form-row">
                                 <label class="form-lbl" for="cfMsg">What are we building?</label>
-                                <textarea id="cfMsg" class="form-ctrl" rows="4" placeholder="Role, product idea, or collaboration..." required></textarea>
+                                <textarea id="cfMsg" class="form-ctrl" rows="4"
+                                    placeholder="Role, product idea, or collaboration..." required></textarea>
                             </div>
-                            <button type="submit" class="stepped-pill dark" style="width: 100%; justify-content: center; padding: 14px 24px;" data-cursor="SEND">
+                            <button type="submit" class="stepped-pill dark"
+                                style="width: 100%; justify-content: center; padding: 14px 24px;" data-cursor="SEND">
                                 Dispatch Message →
                             </button>
                         </form>
@@ -876,9 +981,9 @@
                 <footer class="site-footer-bottom">
                     <div style="display: flex; align-items: center; gap: 12px;">
                         <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                            <path d="M56 8H48V0H16V8H8V16H0V48H8V56H16V64H48V56H56V48H64V16H56V8Z" fill="#FF00B4"/>
-                            <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="#251F1F"/>
-                            <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6"/>
+                            <path d="M56 8H48V0H16V8H8V16H0V48H8V56H16V64H48V56H56V48H64V16H56V8Z" fill="#FF00B4" />
+                            <path d="M16 14H26L32 27L38 14H48L36.5 36V50H27.5V36L16 14Z" fill="#251F1F" />
+                            <path d="M11 49L49 11L53 15L15 53L11 49Z" fill="#FFDEC6" />
                         </svg>
                         <span>©2026 YASHIR KHAN ® ALL RIGHTS RESERVED</span>
                     </div>
@@ -894,16 +999,19 @@
     <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-box">
             <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #FF00B4; margin-bottom: 8px;" id="modalKicker">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #FF00B4; margin-bottom: 8px;"
+                id="modalKicker">
                 DETAILS
             </div>
-            <h3 style="font-family: var(--font-display); font-size: 2.3rem; line-height: 0.95; text-transform: uppercase; margin-bottom: 16px;" id="modalTitle">
+            <h3 style="font-family: var(--font-display); font-size: 2.3rem; line-height: 0.95; text-transform: uppercase; margin-bottom: 16px;"
+                id="modalTitle">
                 Title
             </h3>
             <p style="font-size: 1rem; line-height: 1.65; margin-bottom: 20px; color: #332B2B;" id="modalBody">
                 Body
             </p>
-            <div style="background: #251F1F; color: #FFDEC6; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 22px;" id="modalMetrics">
+            <div style="background: #251F1F; color: #FFDEC6; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 22px;"
+                id="modalMetrics">
                 Metrics
             </div>
             <a href="#" target="_blank" rel="noopener" class="stepped-pill" id="modalActionLink" data-cursor="OPEN">
@@ -915,7 +1023,7 @@
     <!-- Clipboard Toast -->
     <div class="toast-bar" id="toastBar" role="status" aria-live="polite">COPIED</div>
 
-    <script src="app.js?v=20261215"></script>
+    <script src="app.js?v=20261218"></script>
 </body>
 
 </html>
