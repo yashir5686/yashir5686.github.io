@@ -667,7 +667,7 @@
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), 12000);
 
-                const res = await fetch('https://formsubmit.co/ajax/yashir5686@gmail.com', {
+                const res = await fetch('https://formsubmit.co/ajax/44140aca31290e75e25fa1b79b98767f', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
