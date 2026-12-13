@@ -580,15 +580,166 @@
     });
 
     const contactForm = document.getElementById('contactForm');
+    const cfName = document.getElementById('cfName');
+    const cfEmail = document.getElementById('cfEmail');
+    const cfMsg = document.getElementById('cfMsg');
+    const cfHoney = document.getElementById('cfHoney');
+    const cfStatus = document.getElementById('cfStatus');
+    const cfSubmitBtn = document.getElementById('cfSubmitBtn');
+    const cfSuccessCard = document.getElementById('cfSuccessCard');
+    const cfSuccessCopy = document.getElementById('cfSuccessCopy');
+    const cfResetBtn = document.getElementById('cfResetBtn');
+
+    function setFormStatus(html, isError = false) {
+        if (!cfStatus) return;
+        if (!html) {
+            cfStatus.hidden = true;
+            cfStatus.innerHTML = '';
+            cfStatus.classList.remove('is-error');
+            return;
+        }
+        cfStatus.hidden = false;
+        cfStatus.innerHTML = html;
+        cfStatus.classList.toggle('is-error', isError);
+    }
+
+    [cfName, cfEmail, cfMsg].forEach(input => {
+        if (!input) return;
+        input.addEventListener('input', () => {
+            input.classList.remove('is-invalid');
+            if (cfStatus && !cfStatus.hidden) setFormStatus('');
+        });
+    });
+
+    if (cfResetBtn && contactForm && cfSuccessCard) {
+        cfResetBtn.addEventListener('click', () => {
+            cfSuccessCard.hidden = true;
+            contactForm.hidden = false;
+            setFormStatus('');
+            if (cfName) cfName.focus();
+        });
+    }
+
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('cfName')?.value || 'Visitor';
-            const email = document.getElementById('cfEmail')?.value || '';
-            const msg = document.getElementById('cfMsg')?.value || '';
-            window.location.href = `mailto:yashir5686@gmail.com?subject=Hello Yashir — from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nReply to: ' + email)}`;
-            showToast('OPENING MAIL CLIENT...');
-            contactForm.reset();
+            if (cfHoney && cfHoney.value.trim() !== '') return;
+
+            const name = (cfName?.value || '').trim();
+            const email = (cfEmail?.value || '').trim();
+            const msg = (cfMsg?.value || '').trim();
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            [cfName, cfEmail, cfMsg].forEach(el => el && el.classList.remove('is-invalid'));
+
+            if (!name) {
+                cfName?.classList.add('is-invalid');
+                setFormStatus('Please enter your name or organization.', true);
+                cfName?.focus();
+                return;
+            }
+            if (!emailValid) {
+                cfEmail?.classList.add('is-invalid');
+                setFormStatus('Please enter a valid email address so Yashir can reply.', true);
+                cfEmail?.focus();
+                return;
+            }
+            if (!msg) {
+                cfMsg?.classList.add('is-invalid');
+                setFormStatus('Please write a short note before dispatching.', true);
+                cfMsg?.focus();
+                return;
+            }
+
+            setFormStatus('');
+            if (cfSubmitBtn) {
+                cfSubmitBtn.disabled = true;
+                cfSubmitBtn.textContent = 'DISPATCHING...';
+            }
+
+            const mailtoUrl = `mailto:yashir5686@gmail.com?subject=${encodeURIComponent('Direct Note from ' + name)}&body=${encodeURIComponent(msg + '\n\nFrom: ' + name + '\nReply-to: ' + email)}`;
+
+            try {
+                if (window.location.protocol === 'file:') {
+                    throw new Error('Local file:// origin cannot use AJAX form dispatch.');
+                }
+
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 12000);
+
+                const res = await fetch('https://formsubmit.co/ajax/yashir5686@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        _replyto: email,
+                        _subject: `Portfolio Direct Note from ${name}`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        message: msg
+                    }),
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || (data.success !== true && data.success !== 'true')) {
+                    throw new Error(data.message || 'Unable to deliver message automatically.');
+                }
+
+                contactForm.reset();
+                contactForm.hidden = true;
+                if (cfSuccessCopy) {
+                    cfSuccessCopy.textContent = `Thanks ${name} — your note has been dispatched to yashir5686@gmail.com. Reply will go to ${email}.`;
+                }
+                if (cfSuccessCard) cfSuccessCard.hidden = false;
+                showToast('MESSAGE DISPATCHED TO YASHIR');
+            } catch (err) {
+                const safeReason = err && err.name === 'AbortError'
+                    ? 'Request timed out.'
+                    : 'Direct delivery could not complete right now (or needs first-time activation on this domain).';
+
+                setFormStatus(
+                    `<strong>${safeReason}</strong> You can still send it in one click:`,
+                    true
+                );
+
+                if (cfStatus) {
+                    const actions = document.createElement('div');
+                    actions.className = 'form-fallback-actions';
+
+                    const mailLink = document.createElement('a');
+                    mailLink.href = mailtoUrl;
+                    mailLink.className = 'form-fallback-btn';
+                    mailLink.textContent = 'Open Email App ↗';
+
+                    const copyFallbackBtn = document.createElement('button');
+                    copyFallbackBtn.type = 'button';
+                    copyFallbackBtn.className = 'form-fallback-btn';
+                    copyFallbackBtn.textContent = 'Copy Note & Email';
+                    copyFallbackBtn.addEventListener('click', () => {
+                        const fullText = `To: yashir5686@gmail.com\nFrom: ${name} (${email})\n\n${msg}`;
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(fullText).then(() => {
+                                showToast('NOTE & EMAIL COPIED');
+                            });
+                        }
+                    });
+
+                    actions.appendChild(mailLink);
+                    actions.appendChild(copyFallbackBtn);
+                    cfStatus.appendChild(actions);
+                }
+            } finally {
+                if (cfSubmitBtn) {
+                    cfSubmitBtn.disabled = false;
+                    cfSubmitBtn.textContent = 'Dispatch Message →';
+                }
+            }
         });
     }
 

@@ -27,7 +27,7 @@
         href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=20261218">
+    <link rel="stylesheet" href="style.css?v=20261219">
 </head>
 
 <body class="hide-hostel-venture">
@@ -953,27 +953,40 @@
                             style="font-family: var(--font-display); font-size: 2.2rem; text-transform: uppercase; line-height: 0.95; margin-bottom: 18px;">
                             SEND A DIRECT NOTE.
                         </div>
-                        <form id="contactForm">
+                        <form id="contactForm" novalidate>
+                            <input type="text" name="_honey" id="cfHoney" style="display: none;" tabindex="-1" autocomplete="off">
                             <div class="form-row">
                                 <label class="form-lbl" for="cfName">Your Name / Team</label>
-                                <input type="text" id="cfName" class="form-ctrl" placeholder="e.g. Hiring Lead @ Studio"
+                                <input type="text" id="cfName" name="name" class="form-ctrl" placeholder="e.g. Hiring Lead @ Studio"
                                     required>
                             </div>
                             <div class="form-row">
                                 <label class="form-lbl" for="cfEmail">Email Address</label>
-                                <input type="email" id="cfEmail" class="form-ctrl" placeholder="you@company.com"
+                                <input type="email" id="cfEmail" name="email" class="form-ctrl" placeholder="you@company.com"
                                     required>
                             </div>
                             <div class="form-row">
                                 <label class="form-lbl" for="cfMsg">What are we building?</label>
-                                <textarea id="cfMsg" class="form-ctrl" rows="4"
+                                <textarea id="cfMsg" name="message" class="form-ctrl" rows="4"
                                     placeholder="Role, product idea, or collaboration..." required></textarea>
                             </div>
-                            <button type="submit" class="stepped-pill dark"
+                            <div class="form-status-banner" id="cfStatus" role="status" aria-live="polite" hidden></div>
+                            <button type="submit" id="cfSubmitBtn" class="stepped-pill dark"
                                 style="width: 100%; justify-content: center; padding: 14px 24px;" data-cursor="SEND">
                                 Dispatch Message →
                             </button>
                         </form>
+
+                        <div class="form-success-card" id="cfSuccessCard" hidden>
+                            <div class="form-success-badge">✓ MESSAGE DISPATCHED</div>
+                            <h3 class="form-success-title">RECEIVED LOUD &amp; CLEAR.</h3>
+                            <p class="form-success-copy" id="cfSuccessCopy">
+                                Your note has been sent directly to yashir5686@gmail.com.
+                            </p>
+                            <button type="button" id="cfResetBtn" class="stepped-pill" data-cursor="NEW">
+                                Send Another Note →
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -987,7 +1000,7 @@
                         </svg>
                         <span>©2026 YASHIR KHAN ® ALL RIGHTS RESERVED</span>
                     </div>
-                    <div>JAIPUR, INDIA • BUILT WITHOUT TEMPLATES</div>
+                    <div>JAIPUR, INDIA</div>
                 </footer>
             </div>
         </section>
@@ -1023,7 +1036,7 @@
     <!-- Clipboard Toast -->
     <div class="toast-bar" id="toastBar" role="status" aria-live="polite">COPIED</div>
 
-    <script src="app.js?v=20261218"></script>
+    <script src="app.js?v=20261219"></script>
 </body>
 
 </html>
